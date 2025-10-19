@@ -18,7 +18,7 @@
            debug="on"
            deprecation="on"
            optimize="on" 
-	   verbose="off"
+	   verbose="on"
 	   excludes="tiny/virtualmachine/**"
 	   >
     </javac>

@@ -75,7 +75,7 @@ public class DigitalOrganismProxy extends Thread{
                     
                 }
                 else{
-                    yield();
+                    //yield(); //commented out due to "invalid use of a restricted identifier 'yield'"
                 }
                 
             }
