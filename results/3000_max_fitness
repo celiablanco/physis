@@ -1,0 +1,37 @@
+#Age: 58
+#Fitness: 1.1063829787234043
+#Merit: 156
+#Effective length: 24
+#Gestationtime: 141
+
+#Task basic.Get is performed  as many as possible  time(s).
+#Task basic.Put is performed  as many as possible  time(s).
+#Task math.Add is performed  as many as possible  time(s).
+#Task advanced.Sort is performed  as many as possible  time(s).
+#Task advanced.Reverse is performed  as many as possible  time(s).
+
+count-f
+put
+get
+get
+copy
+swap
+put
+if-n-equ
+jump-f
+zero
+allocate
+jump-b
+jump-f
+copy
+sub
+shift-l
+if-less
+label-b
+copy
+inc
+if-less
+jump-b
+divide
+label-f
+
