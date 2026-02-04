@@ -1,37 +1,38 @@
-#Age: 58
-#Fitness: 1.1063829787234043
-#Merit: 156
-#Effective length: 24
-#Gestationtime: 141
+#Age: 56
+#Fitness: 1.1470588235294117
+#Merit: 149
+#Effective length: 23
+#Gestationtime: 136
 
 #Task basic.Get is performed  as many as possible  time(s).
 #Task basic.Put is performed  as many as possible  time(s).
 #Task math.Add is performed  as many as possible  time(s).
 #Task advanced.Sort is performed  as many as possible  time(s).
-#Task advanced.Reverse is performed  as many as possible  time(s).
+#Task advanced.Reverse is performed 3 time(s).
 
 count-f
-put
 get
 get
-copy
 swap
 put
-if-n-equ
+put
+if-less
 jump-f
 zero
-allocate
-jump-b
-jump-f
-copy
-sub
-shift-l
 if-less
+shift-l
+allocate
 label-b
 copy
 inc
-if-less
+if-n-equ
 jump-b
 divide
+dec
+zero
+divide
+shift-r
+nand
+nand
 label-f
 

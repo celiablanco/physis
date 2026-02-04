@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Physis Live Grid</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top">
+        <div>
+          <div class="title">Physis Live Grid</div>
+          <div class="subtitle">Demo stream, full engine hookup in progress</div>
+        </div>
+        <div class="controls">
+          <button id="pauseBtn">Pause</button>
+          <button id="resumeBtn">Resume</button>
+          <label class="control">
+            Speed
+            <input id="speedRange" type="range" min="10" max="120" value="60" />
+            <span id="speedValue">60</span> fps
+          </label>
+        </div>
+      </header>
+      <section class="stage">
+        <canvas id="grid"></canvas>
+        <div class="hud">
+          <div>Ticks: <span id="ticks">0</span></div>
+          <div>Size: <span id="size">0x0</span></div>
+          <div>Mode: <span id="mode">fitness</span></div>
+          <div>Status: <span id="status">connecting</span></div>
+        </div>
+      </section>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
