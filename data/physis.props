@@ -1,5 +1,5 @@
-physis_home=<put here the full path to the physis folder>
-max_number_of_updates=400
+physis_home=/Users/celia/VSCode/physis
+max_number_of_updates=4000
 #random_seed=329072
 random_number_generator=JavaUtilRandom
 
@@ -27,8 +27,8 @@ instructionset=data/instructionsets/mar.standard
 
 # lifespace
 lifespace_class_name=physis.core.lifespace.Lattice2DLifeSpace
-2Dlattice_xsize=100
-2Dlattice_ysize=100
+2Dlattice_xsize=500
+2Dlattice_ysize=500
 
 # time_slicing
 scheduler_class_name=physis.core.scheduler.ScaledMeritScheduler
@@ -70,7 +70,6 @@ statistics_data_file=results/statistics
 
 #triggers
 trigger_file=data/triggers/extract
-
 
 
 
