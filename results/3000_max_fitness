@@ -1,38 +1,38 @@
-#Age: 56
-#Fitness: 1.1470588235294117
-#Merit: 149
-#Effective length: 23
-#Gestationtime: 136
+#Age: 44
+#Fitness: 0.8527131782945736
+#Merit: 110
+#Effective length: 22
+#Gestationtime: 129
 
+#Task basic.Echo is performed  as many as possible  time(s).
 #Task basic.Get is performed  as many as possible  time(s).
 #Task basic.Put is performed  as many as possible  time(s).
-#Task math.Add is performed  as many as possible  time(s).
-#Task advanced.Sort is performed  as many as possible  time(s).
-#Task advanced.Reverse is performed 3 time(s).
+#Task math.Add is performed 2 time(s).
+#Task math.Sub is performed 3 time(s).
+#Task math.Double is performed  as many as possible  time(s).
+#Task advanced.Reverse is performed  as many as possible  time(s).
 
 count-f
+shift-l
+put
+get
+put
 get
 get
-swap
+label-b
 put
 put
-if-less
+if-n-equ
 jump-f
 zero
-if-less
-shift-l
 allocate
 label-b
 copy
 inc
 if-n-equ
 jump-b
+get
 divide
-dec
-zero
-divide
-shift-r
-nand
-nand
+if-less
 label-f
 
