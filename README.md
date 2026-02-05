@@ -1,4 +1,9 @@
+
+
 # physis
+
+Adapted from https://codeberg.org/egri-nagy/physis.
+
 Digital organisms, self-replicating machine code programs evolving and metabolizing information. Development finished in 2003, codebase revived in 2025 October.
 
 ![Physis GUI showing lifespace as a grid](/doc/PhysisGUI.png)
