@@ -1,26 +1,30 @@
-#Age: 14
-#Fitness: 0.3258426966292135
-#Merit: 29
-#Effective length: 16
-#Gestationtime: 89
+#Age: 22
+#Fitness: 0.33
+#Merit: 33
+#Effective length: 17
+#Gestationtime: 100
 
+#Task basic.Echo is performed 1 time(s).
 #Task basic.Get is performed  as many as possible  time(s).
+#Task basic.Put is performed 1 time(s).
 #Task advanced.Reverse is performed  as many as possible  time(s).
 
 count-f
 get
-get
 put
 put
-sub
+swap
 zero
+label-b
 allocate
-jump-b
 label-b
 copy
 inc
 if-n-equ
 jump-b
+swap
+get
 divide
+nop
 label-f
 

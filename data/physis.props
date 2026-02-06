@@ -71,7 +71,10 @@ statistics_data_file=results/statistics
 #triggers
 trigger_file=data/triggers/extract
 
-
+#giff
+gif_capture_enabled=true
+gif_capture_every=10
+gif_capture_dir=results/frames
 
 
 

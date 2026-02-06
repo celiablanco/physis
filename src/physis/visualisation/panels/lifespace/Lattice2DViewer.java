@@ -22,6 +22,9 @@ import physis.log.Log;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import javax.imageio.ImageIO;
 /**
  *  A panel which displays the whole lattice. @see physis.core.lifespace.Lattice2DLifeSpace
  */
@@ -49,6 +52,10 @@ public class Lattice2DViewer extends JPanel implements Viewer, LifeSpaceViewer{
     //reference to the population
     private Population population;
     private SpectrumIndicatorPanel spindpanel;
+    private boolean capture_enabled = false;
+    private int capture_every = 10;
+    private String capture_dir = "results/frames";
+    private long last_capture_update = -1;
     
     /** Properties as in the Lattice2DLifeSpace */
     private static final String X_SIZE="2Dlattice_xsize";
@@ -67,6 +74,23 @@ public class Lattice2DViewer extends JPanel implements Viewer, LifeSpaceViewer{
         colors = new Color[xsize][ysize];
         colorrange = new ColorRange(colorrange_size);
         setPreferredSize(new java.awt.Dimension(xsize * cell_size,ysize * cell_size));
+        initCaptureSettings();
+    }
+
+    private void initCaptureSettings(){
+        String enabled = Configuration.getProperty("gif_capture_enabled");
+        if (enabled != null && "true".equalsIgnoreCase(enabled)){
+            capture_enabled = true;
+        }
+        String every = Configuration.getProperty("gif_capture_every");
+        if (every != null){
+            try { capture_every = Integer.parseInt(every); } catch (Exception e) { /* ignore */ }
+        }
+        String dir = Configuration.getProperty("gif_capture_dir");
+        if (dir != null){ capture_dir = dir; }
+        if (capture_enabled){
+            new File(capture_dir).mkdirs();
+        }
     }
     
     public void setSpectrumIndicator(SpectrumIndicatorPanel sp){
@@ -120,6 +144,7 @@ public class Lattice2DViewer extends JPanel implements Viewer, LifeSpaceViewer{
 		}
 	    }
 	}
+        captureFrameIfEnabled();
         
     }
     
@@ -154,6 +179,7 @@ public class Lattice2DViewer extends JPanel implements Viewer, LifeSpaceViewer{
 		}
 	    }
 	}
+        captureFrameIfEnabled();
     }
     
     private void refreshAge(){
@@ -188,6 +214,33 @@ public class Lattice2DViewer extends JPanel implements Viewer, LifeSpaceViewer{
 		}
 	    }
 	}
+        captureFrameIfEnabled();
+    }
+
+    private void captureFrameIfEnabled(){
+        if (!capture_enabled){ return; }
+        long update = PHYSIS.getInstance().getUpdateCount();
+        if (capture_every <= 0 || (update % capture_every) != 0 || update == last_capture_update){
+            return;
+        }
+        last_capture_update = update;
+        try{
+            int w = colors.length * cell_size;
+            int h = colors[0].length * cell_size;
+            BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+            Graphics g = img.getGraphics();
+            for (int i = 0; i < colors.length; i++){
+                for (int j = 0; j < colors[i].length; j++){
+                    g.setColor(colors[i][j]);
+                    g.fillRect(i * cell_size, j * cell_size, cell_size, cell_size);
+                }
+            }
+            g.dispose();
+            File out = new File(capture_dir, String.format("frame_%06d.png", update));
+            ImageIO.write(img, "png", out);
+        }catch (Exception e){
+            Log.error(e);
+        }
     }
     
     private void refreshSpectrumIndicator(String title,double low, double high){
@@ -240,8 +293,6 @@ public class Lattice2DViewer extends JPanel implements Viewer, LifeSpaceViewer{
     }
     
 }
-
-
 
 
 
